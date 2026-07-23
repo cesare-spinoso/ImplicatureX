@@ -1,0 +1,17 @@
+hydra:
+  sweep:
+    dir: data/hydra
+    subdir: ${hydra.job.override_dirname}
+  output_subdir: ${hydra.sweep.dir}/${hydra.sweep.subdir}
+system_prompt: "You are an expert in pragmatic inference and in identifying the intended meaning of utterances."
+dataset_path: null
+prob_llm: null
+url: /v1/chat/completions
+answer_string: "\n\nAnswer: "
+use_thinking: false
+n_requests_per_prompt: 5
+n_batches: 10
+cache_file: data/closed_source_models/closed_source_cache.jsonl
+output_file: interpretation_probs.csv
+output_dir: results/regenerated
+log_experiment: true

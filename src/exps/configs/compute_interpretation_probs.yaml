@@ -1,0 +1,16 @@
+hydra:
+  sweep:
+    dir: data/hydra
+    subdir: ${hydra.job.override_dirname}
+  output_subdir: ${hydra.sweep.dir}/${hydra.sweep.subdir}
+system_prompt: "You are an expert in pragmatic inference and in identifying the intended meaning of utterances."
+dataset_path: null
+prob_llm: null
+answer_string: "\n\nAnswer: "
+use_thinking: false
+save_layer_info: False # Tells the script whether to computer logit lens stuff
+cache_dir: data/cache
+thinking_steps_path: data/thinking_steps
+output_file: interpretation_probs.csv
+output_dir: results/regenerated
+log_experiment: true

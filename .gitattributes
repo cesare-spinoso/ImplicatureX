@@ -1,0 +1,6 @@
+data/cache/*.jsonl filter=lfs diff=lfs merge=lfs -text
+data/closed_source_models/*.jsonl filter=lfs diff=lfs merge=lfs -text
+data/thinking_steps/*.csv filter=lfs diff=lfs merge=lfs -text
+data/regenerated_thinking_steps/*.csv filter=lfs diff=lfs merge=lfs -text
+results/submission/** filter=lfs diff=lfs merge=lfs -text
+results/regenerated/** filter=lfs diff=lfs merge=lfs -text

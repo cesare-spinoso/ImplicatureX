@@ -1,3 +1,8 @@
+# Local run artifacts (hydra job logging / sweep output, not needed to reproduce results)
+data/hydra/
+src/exps/outputs/
+logs/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

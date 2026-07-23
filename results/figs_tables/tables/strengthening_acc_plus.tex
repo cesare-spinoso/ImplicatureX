@@ -1,0 +1,54 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ Model & \makecell{Scalar\\Implicature} & \makecell{Discourse\\Implicature} & \makecell{Synthetic\\Conversational Implicature} & \makecell{Naturally-Occurring\\Conversational Implicature} \\
+\midrule
+ \textbf{Gemma 3}                    &  &  &  &  \\
+ Gemma 3 (4B)                        & 0.174 & 0.226 & 0.424 & 0.620 \\
+ Gemma 3 (12B)                       & 0.022 & 0.129 & 0.382 & 0.540 \\
+ Gemma 3 (27B)                       & 0.065 & 0.226 & 0.389 & 0.500 \\
+\midrule
+ \textbf{Llama 3}                    &  &  &  &  \\
+ Llama 3.1 (8B)                      & 0.522 & 0.484 & 0.535 & 0.680 \\
+ Llama 3.1 (70B)                     & 0.261 & 0.161 & 0.528 & 0.600 \\
+ Llama 3.2 (3B)                      & 0.522 & 0.613 & 0.458 & 0.580 \\
+ Llama 3.3 (70B)                     & 0.087 & 0.000 & 0.264 & 0.460 \\
+\midrule
+ \textbf{Qwen 2.5}                   &  &  &  &  \\
+ Qwen 2.5 (3B)                       & 0.761 & 0.226 & 0.604 & 0.600 \\
+ Qwen 2.5 (7B)                       & 0.565 & 0.226 & 0.674 & 0.560 \\
+ Qwen 2.5 (14B)                      & 0.196 & 0.097 & 0.521 & 0.520 \\
+ Qwen 2.5 (32B)                      & 0.130 & 0.161 & 0.465 & 0.500 \\
+ Qwen 2.5 (72B)                      & 0.022 & 0.032 & 0.319 & 0.460 \\
+\midrule
+ \textbf{Qwen 3}                     &  &  &  &  \\
+ Qwen 3 (0.6B)                       & 0.478 & 0.419 & 0.444 & 0.440 \\
+ Qwen 3 (1.7B)                       & 0.630 & 0.226 & 0.521 & 0.380 \\
+ Qwen 3 (4B)                         & 0.000 & 0.065 & 0.583 & 0.520 \\
+ Qwen 3 (8B)                         & 0.196 & 0.194 & 0.625 & 0.620 \\
+ Qwen 3 (14B)                        & 0.217 & 0.129 & 0.653 & 0.620 \\
+ Qwen 3 (32B)                        & 0.478 & 0.548 & 0.625 & 0.660 \\
+\midrule
+ \textbf{Qwen 3 Thinking}            &  &  &  &  \\
+ Qwen 3 (0.6B)                       & 0.370 & 0.484 & 0.493 & 0.580 \\
+ Qwen 3 (1.7B)                       & 0.804 & 0.194 & 0.528 & 0.680 \\
+ Qwen 3 (4B)                         & 0.065 & 0.097 & 0.444 & 0.380 \\
+ Qwen 3 (8B)                         & 0.674 & 0.290 & 0.576 & 0.640 \\
+ Qwen 3 (14B)                        & 0.674 & 0.323 & 0.528 & 0.580 \\
+ Qwen 3 (32B)                        & 0.413 & 0.258 & 0.444 & 0.680 \\
+\midrule
+ \textbf{GPT}                        &  &  &  &  \\
+ GPT 5.2                             & 0.261 & 0.065 & 0.319 & 0.140 \\
+ GPT 5.4                             & 0.152 & 0.000 & 0.229 & 0.200 \\
+\midrule
+ \textbf{GPT Thinking}               &  &  &  &  \\
+ GPT 5.2                             & 0.630 & 0.097 & 0.306 & 0.300 \\
+ GPT 5.4                             & 0.457 & 0.129 & 0.208 & 0.320 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Full belief strengthening accuracy results on the \strengthdataset items.}
+\label{tab:strengthening_acc}
+\end{table}

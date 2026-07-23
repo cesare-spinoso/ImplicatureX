@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpretation Likelihood Experiment</title>
+
+    <!-- jQuery (required by Proliferate) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Proliferate for data logging -->
+    <script src="https://proliferate.alps.science/static/js/proliferate.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+        }
+
+        .progress {
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .information {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .alternatives {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .instruction {
+            background-color: #f3e5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .slider-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .slider-side-labels {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .slider-side-label {
+            max-width: 120px;
+            text-align: center;
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+        }
+
+        .slider-with-labels {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .slider-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .choice-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .choice-context {
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 15px;
+            background-color: #e8f5e8;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+            text-align: left;
+        }
+
+        .choice-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .choice-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 15px 25px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            background-color: #e0e0e0;
+            border-color: #2196f3;
+        }
+
+        .choice-btn.selected {
+            background-color: #2196f3;
+            color: white;
+            border-color: #2196f3;
+        }
+
+        .likelihood-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .likelihood-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .likelihood-slider-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 80px;
+            justify-content: space-between;
+        }
+
+        .likelihood-side-label {
+            min-width: 120px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.3;
+            display: none;
+            /* hide side labels for Likert scale */
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+
+        .datapoint-highlight {
+            background-color: #fff3e0;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border-left: 3px solid #ff9800;
+            margin: 5px 0;
+        }
+
+        .slider-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2196f3;
+            margin: 10px 0;
+        }
+
+        /* Slider scale styles */
+        .slider-with-endpoints {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .endpoint-label {
+            min-width: 110px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #444;
+            line-height: 1.4;
+            align-self: center;
+            margin-bottom: 18px;
+        }
+
+        .slider-track-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .radio-scale {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            padding: 4px 0 12px;
+        }
+
+        .radio-scale::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 11px;
+            right: 11px;
+            height: 2px;
+            background-color: #ccc;
+        }
+
+        .radio-scale label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .radio-scale input[type="radio"] {
+            display: none;
+        }
+
+        .radio-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #fff;
+            border: 2px solid #aaa;
+            margin-bottom: 6px;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .radio-scale label:hover .radio-dot {
+            border-color: #2196f3;
+        }
+
+        .radio-scale input[type="radio"]:checked+.radio-dot {
+            background-color: #2196f3;
+            border-color: #2196f3;
+        }
+
+        .radio-num {
+            font-size: 13px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .likelihood-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff9800;
+            margin: 10px 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .likelihood-value.show-value {
+            opacity: 1;
+        }
+
+        .slider-instruction {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin: 0 0 10px 0;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-instruction.hide-instruction {
+            opacity: 0;
+        }
+
+        .continue-btn {
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .continue-btn:hover {
+            background-color: #45a049;
+        }
+
+        .continue-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .completion-message {
+            text-align: center;
+            font-size: 18px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #f44336;
+            text-align: center;
+            font-weight: bold;
+        }
+
+
+
+        .feedback-form {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feedback-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .feedback-form textarea:focus {
+            outline: none;
+            border-color: #2196f3;
+        }
+
+        #instruction-feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0 5px 0;
+            font-size: 15px;
+            line-height: 1.6;
+            border-left: 4px solid #4caf50;
+            background-color: #e8f5e8;
+        }
+
+        #instruction-feedback.feedback-hint {
+            border-left-color: #ff9800;
+            background-color: #fff8e1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Interpretation Likelihood Experiment</h1>
+
+        <div id="error-container" style="display: none;">
+            <div class="error-message" id="error-message"></div>
+        </div>
+
+
+
+        <div id="experiment-container" style="display: none;">
+            <div class="progress" id="progress"></div>
+
+            <div class="question-container">
+                <div class="information" id="information"></div>
+                <div class="alternatives" id="alternatives"></div>
+                <div class="instruction" id="instruction"></div>
+            </div>
+
+            <div class="choice-container">
+                <div class="choice-context" id="choice-context"></div>
+            </div>
+
+            <div class="likelihood-container">
+                <div class="likelihood-slider-container">
+                    <div class="likelihood-side-label" id="unlikely-label"></div>
+                    <div class="likelihood-slider-wrapper">
+                        <div class="slider-instruction" id="slider-instruction">Click a point on the scale to rate the
+                            likelihood of the interpretation.
+                        </div>
+                        <div class="slider-with-endpoints" id="likert-options">
+                            <span class="endpoint-label">Absolutely<br>impossible</span>
+                            <div class="slider-track-wrapper">
+                                <div class="radio-scale">
+                                    <label for="scale-1"><input type="radio" name="likelihood-scale" id="scale-1"
+                                            value="1"><span class="radio-dot"></span><span
+                                            class="radio-num">1</span></label>
+                                    <label for="scale-2"><input type="radio" name="likelihood-scale" id="scale-2"
+                                            value="2"><span class="radio-dot"></span><span
+                                            class="radio-num">2</span></label>
+                                    <label for="scale-3"><input type="radio" name="likelihood-scale" id="scale-3"
+                                            value="3"><span class="radio-dot"></span><span
+                                            class="radio-num">3</span></label>
+                                    <label for="scale-4"><input type="radio" name="likelihood-scale" id="scale-4"
+                                            value="4"><span class="radio-dot"></span><span
+                                            class="radio-num">4</span></label>
+                                    <label for="scale-5"><input type="radio" name="likelihood-scale" id="scale-5"
+                                            value="5"><span class="radio-dot"></span><span
+                                            class="radio-num">5</span></label>
+                                    <label for="scale-6"><input type="radio" name="likelihood-scale" id="scale-6"
+                                            value="6"><span class="radio-dot"></span><span
+                                            class="radio-num">6</span></label>
+                                    <label for="scale-7"><input type="radio" name="likelihood-scale" id="scale-7"
+                                            value="7"><span class="radio-dot"></span><span
+                                            class="radio-num">7</span></label>
+                                </div>
+                            </div>
+                            <span class="endpoint-label">Absolutely<br>certain</span>
+                        </div>
+                        <div class="likelihood-value" id="likelihood-value"></div>
+                    </div>
+                    <div class="likelihood-side-label" id="likely-label"></div>
+                </div>
+            </div>
+
+            <div id="instruction-feedback" style="display: none;"></div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="continue-btn" id="continue-btn">Continue</button>
+            </div>
+        </div>
+
+        <div id="transition-container" style="display: none;">
+            <div class="completion-message">
+                <h2>Practice Complete!</h2>
+                <p>Great job! You've completed the practice examples. Now the real experiment will begin.</p>
+                <p>You will see similar questions, but this time there are no right or wrong answers - we want to know
+                    your honest opinion about how likely you think different effects are in a given situation.</p>
+                <button class="continue-btn" onclick="startRealExperiment()">Start Experiment</button>
+            </div>
+        </div>
+
+        <div id="feedback-container" style="display: none;">
+            <div class="feedback-form">
+                <h2>Thank you for participating in the experiment!</h2>
+                <p>You have completed all questions. Your responses have been recorded.</p>
+                <p>If you have any additional thoughts or feedback about the experiment, please feel free to share them
+                    below (optional):</p>
+                <textarea id="feedback-text" rows="6" cols="80"
+                    placeholder="Enter any additional thoughts or feedback here..."></textarea>
+                <br><br>
+                <button class="continue-btn" id="submit-feedback-btn">Submit and Complete</button>
+            </div>
+        </div>
+
+        <div id="completion-container" style="display: none;">
+            <div class="completion-message">
+                <h2>Thank you for participating in the experiment!</h2>
+                <p>You have completed all questions. Your responses have been recorded.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="instructions.js"></script>
+    <script src="stimuli.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+hydra:
+  sweep:
+    dir: data/hydra
+    subdir: ${hydra.job.override_dirname}
+  output_subdir: ${hydra.sweep.dir}/${hydra.sweep.subdir}
+tensor_parallel_size: 1
+dataset_path: null
+thinking_llm: null
+answer_string: "\n\nAnswer: "
+max_new_tokens: 512 # Otherwise model thinks for way too long
+thinking_steps_path: data/thinking_steps
+log_experiment: true

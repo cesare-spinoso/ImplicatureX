@@ -1,0 +1,157 @@
+=== Missing from /home/mila/c/cesare.spinoso/Implicature-Cancellation/paper_repo/results/regenerated ===
+('implicatureApprox', 'mistralai/Mistral-Small-24B-Instruct-2501', False)
+('implicatureBot', 'mistralai/Mistral-Small-24B-Instruct-2501', False)
+('implicaturePlus', 'mistralai/Mistral-Small-24B-Instruct-2501', False)
+('implicatureX', 'mistralai/Mistral-Small-24B-Instruct-2501', False)
+('implicatureX_prior', 'mistralai/Mistral-Small-24B-Instruct-2501', False)
+
+=== Missing from /home/mila/c/cesare.spinoso/Implicature-Cancellation/paper_repo/results/submission ===
+
+=== Average diff per dataset ===
+implicatureApprox: 1.295e-17
+implicatureBot: 1.616e-17
+implicaturePlus: 8.724e-18
+implicatureX: 5.271e-05
+implicatureX_prior: 2.937e-17
+
+=== Average diff per dataset/LLM/thinking ===
+implicatureApprox | Qwen/Qwen2.5-14B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.7606858125703222e-17}
+implicatureApprox | Qwen/Qwen2.5-32B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.0837514346206022e-17}
+implicatureApprox | Qwen/Qwen2.5-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.353879932386878e-17}
+implicatureApprox | Qwen/Qwen2.5-72B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.110401618719291e-18}
+implicatureApprox | Qwen/Qwen2.5-7B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 4.283763564483733e-17}
+implicatureApprox | Qwen/Qwen3-0.6B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.217718839138754e-18}
+implicatureApprox | Qwen/Qwen3-0.6B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 6.990013436228016e-17}
+implicatureApprox | Qwen/Qwen3-1.7B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 5.172164459738967e-18}
+implicatureApprox | Qwen/Qwen3-1.7B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.866733532944552e-17}
+implicatureApprox | Qwen/Qwen3-14B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.0369717262206592e-17}
+implicatureApprox | Qwen/Qwen3-14B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.9062317918253133e-17}
+implicatureApprox | Qwen/Qwen3-32B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.9532706999459394e-17}
+implicatureApprox | Qwen/Qwen3-32B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.984548003467357e-17}
+implicatureApprox | Qwen/Qwen3-4B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.113650606180304e-17}
+implicatureApprox | Qwen/Qwen3-4B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.875780405710927e-17}
+implicatureApprox | Qwen/Qwen3-8B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 7.937984580549549e-17}
+implicatureApprox | Qwen/Qwen3-8B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 6.064874928441981e-17}
+implicatureApprox | google/gemma-3-12b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.017021025045876e-17}
+implicatureApprox | google/gemma-3-27b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.534302384437669e-17}
+implicatureApprox | google/gemma-3-4b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.6888649115049754e-17}
+implicatureApprox | gpt-5.2-2025-12-11 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureApprox | gpt-5.2-2025-12-11 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureApprox | gpt-5.4-2026-03-05 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureApprox | gpt-5.4-2026-03-05 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureApprox | meta-llama/Llama-3.1-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.175613189212881e-17}
+implicatureApprox | meta-llama/Llama-3.1-8B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 6.0939363436528425e-18}
+implicatureApprox | meta-llama/Llama-3.2-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureApprox | meta-llama/Llama-3.3-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.9114516943725138e-17}
+implicatureBot | Qwen/Qwen2.5-14B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.5103925591971478e-17}
+implicatureBot | Qwen/Qwen2.5-32B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.9123820812129265e-18}
+implicatureBot | Qwen/Qwen2.5-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.311660106480068e-17}
+implicatureBot | Qwen/Qwen2.5-72B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.0235638204105977e-18}
+implicatureBot | Qwen/Qwen2.5-7B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.1595954682247523e-17}
+implicatureBot | Qwen/Qwen3-0.6B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 8.808042446288142e-18}
+implicatureBot | Qwen/Qwen3-0.6B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.0080640999273725e-16}
+implicatureBot | Qwen/Qwen3-1.7B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.2597549080156297e-17}
+implicatureBot | Qwen/Qwen3-1.7B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.413870548992562e-18}
+implicatureBot | Qwen/Qwen3-14B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.3666722307868956e-17}
+implicatureBot | Qwen/Qwen3-14B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.5686807752460512e-17}
+implicatureBot | Qwen/Qwen3-32B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 7.340534735857116e-17}
+implicatureBot | Qwen/Qwen3-32B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.212696730785157e-17}
+implicatureBot | Qwen/Qwen3-4B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.725618707551129e-17}
+implicatureBot | Qwen/Qwen3-4B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.583726025840968e-18}
+implicatureBot | Qwen/Qwen3-8B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 9.61247129676143e-17}
+implicatureBot | Qwen/Qwen3-8B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.006184798821773e-17}
+implicatureBot | google/gemma-3-12b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 4.5585978597357524e-17}
+implicatureBot | google/gemma-3-27b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.022030135228658e-18}
+implicatureBot | google/gemma-3-4b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.956347748336236e-17}
+implicatureBot | gpt-5.2-2025-12-11 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureBot | gpt-5.2-2025-12-11 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureBot | gpt-5.4-2026-03-05 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureBot | gpt-5.4-2026-03-05 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureBot | meta-llama/Llama-3.1-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.427007533314199e-16}
+implicatureBot | meta-llama/Llama-3.1-8B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.7301090867310268e-17}
+implicatureBot | meta-llama/Llama-3.2-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 8.398366053437531e-18}
+implicatureBot | meta-llama/Llama-3.3-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.0125154309489942e-17}
+implicaturePlus | Qwen/Qwen2.5-14B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.6972377606323164e-17}
+implicaturePlus | Qwen/Qwen2.5-32B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 4.958941915412231e-18}
+implicaturePlus | Qwen/Qwen2.5-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 8.001419065504393e-17}
+implicaturePlus | Qwen/Qwen2.5-72B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.6218174581424165e-18}
+implicaturePlus | Qwen/Qwen2.5-7B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.320881131993398e-17}
+implicaturePlus | Qwen/Qwen3-0.6B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.45435119461967e-17}
+implicaturePlus | Qwen/Qwen3-0.6B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 5.0253595848570567e-17}
+implicaturePlus | Qwen/Qwen3-1.7B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.0037071624839976e-17}
+implicaturePlus | Qwen/Qwen3-1.7B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.717900327499948e-17}
+implicaturePlus | Qwen/Qwen3-14B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.4831565659919785e-17}
+implicaturePlus | Qwen/Qwen3-14B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.1493604227341324e-17}
+implicaturePlus | Qwen/Qwen3-32B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.6899151205087714e-17}
+implicaturePlus | Qwen/Qwen3-32B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.105759134648098e-17}
+implicaturePlus | Qwen/Qwen3-4B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 3.042923042984136e-17}
+implicaturePlus | Qwen/Qwen3-4B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.2836267020522135e-17}
+implicaturePlus | Qwen/Qwen3-8B | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 4.245309753025e-17}
+implicaturePlus | Qwen/Qwen3-8B | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.7371341515861474e-17}
+implicaturePlus | google/gemma-3-12b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.7282135120559906e-17}
+implicaturePlus | google/gemma-3-27b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 7.048595440807808e-18}
+implicaturePlus | google/gemma-3-4b-it | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.7004261430118027e-17}
+implicaturePlus | gpt-5.2-2025-12-11 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicaturePlus | gpt-5.2-2025-12-11 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicaturePlus | gpt-5.4-2026-03-05 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicaturePlus | gpt-5.4-2026-03-05 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicaturePlus | meta-llama/Llama-3.1-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 1.345258351945846e-17}
+implicaturePlus | meta-llama/Llama-3.1-8B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 2.4580583571036674e-18}
+implicaturePlus | meta-llama/Llama-3.2-3B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicaturePlus | meta-llama/Llama-3.3-70B-Instruct | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 4.1577409239599284e-18}
+implicatureX | Qwen/Qwen2.5-14B-Instruct | thinking=False : {'P(m|c,u)': 2.6496329557391464e-17, "P(m|c,u,u')": 2.721812771077976e-17}
+implicatureX | Qwen/Qwen2.5-32B-Instruct | thinking=False : {'P(m|c,u)': 6.646279390912491e-18, "P(m|c,u,u')": 5.938750418213687e-18}
+implicatureX | Qwen/Qwen2.5-3B-Instruct | thinking=False : {'P(m|c,u)': 7.965294047978847e-17, "P(m|c,u,u')": 9.356851072356428e-17}
+implicatureX | Qwen/Qwen2.5-72B-Instruct | thinking=False : {'P(m|c,u)': 5.971920699059156e-18, "P(m|c,u,u')": 5.311034113092832e-18}
+implicatureX | Qwen/Qwen2.5-7B-Instruct | thinking=False : {'P(m|c,u)': 3.6242901177375024e-17, "P(m|c,u,u')": 3.046093777820086e-17}
+implicatureX | Qwen/Qwen3-0.6B | thinking=False : {'P(m|c,u)': 7.783851464161613e-18, "P(m|c,u,u')": 9.012880642713448e-18}
+implicatureX | Qwen/Qwen3-0.6B | thinking=True : {'P(m|c,u)': 7.115661866042123e-17, "P(m|c,u,u')": 9.904892602258368e-17}
+implicatureX | Qwen/Qwen3-1.7B | thinking=False : {'P(m|c,u)': 9.627395231989365e-18, "P(m|c,u,u')": 9.012880642713448e-18}
+implicatureX | Qwen/Qwen3-1.7B | thinking=True : {'P(m|c,u)': 1.653558144026739e-17, "P(m|c,u,u')": 6.7349808080795026e-18}
+implicatureX | Qwen/Qwen3-14B | thinking=False : {'P(m|c,u)': 1.9527400672932874e-17, "P(m|c,u,u')": 3.2643737605366343e-17}
+implicatureX | Qwen/Qwen3-14B | thinking=True : {'P(m|c,u)': 3.473080936471852e-17, "P(m|c,u,u')": 1.3791295776220795e-17}
+implicatureX | Qwen/Qwen3-32B | thinking=False : {'P(m|c,u)': 2.9734544636366757e-17, "P(m|c,u,u')": 7.326066100373223e-17}
+implicatureX | Qwen/Qwen3-32B | thinking=True : {'P(m|c,u)': 3.663806944495616e-17, "P(m|c,u,u')": 1.3436917160633654e-16}
+implicatureX | Qwen/Qwen3-4B | thinking=False : {'P(m|c,u)': 2.6235907866352594e-17, "P(m|c,u,u')": 3.2430553278653455e-17}
+implicatureX | Qwen/Qwen3-4B | thinking=True : {'P(m|c,u)': 1.1313828130440604e-17, "P(m|c,u,u')": 1.4654811037464893e-17}
+implicatureX | Qwen/Qwen3-8B | thinking=False : {'P(m|c,u)': 6.546435096640547e-17, "P(m|c,u,u')": 1.1482028723981342e-16}
+implicatureX | Qwen/Qwen3-8B | thinking=True : {'P(m|c,u)': 3.2452491494254815e-17, "P(m|c,u,u')": 4.68535874308416e-17}
+implicatureX | google/gemma-3-12b-it | thinking=False : {'P(m|c,u)': 2.6125531815647423e-17, "P(m|c,u,u')": 4.0296179702183635e-17}
+implicatureX | google/gemma-3-27b-it | thinking=False : {'P(m|c,u)': 7.115972521952911e-18, "P(m|c,u,u')": 1.895989615619776e-17}
+implicatureX | google/gemma-3-4b-it | thinking=False : {'P(m|c,u)': 1.8745570509120165e-17, "P(m|c,u,u')": 3.2002526924756856e-17}
+implicatureX | gpt-5.2-2025-12-11 | thinking=False : {'P(m|c,u)': 0.0029520295202952033, "P(m|c,u,u')": 0.0}
+implicatureX | gpt-5.2-2025-12-11 | thinking=True : {'P(m|c,u)': 4.0967639285061126e-19, "P(m|c,u,u')": 0.0}
+implicatureX | gpt-5.4-2026-03-05 | thinking=False : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+implicatureX | gpt-5.4-2026-03-05 | thinking=True : {'P(m|c,u)': 0.0, "P(m|c,u,u')": 0.0}
+eimplicatureX | meta-llama/Llama-3.1-70B-Instruct | thinking=False : {'P(m|c,u)': 1.8483009048968322e-17, "P(m|c,u,u')": 9.052162030061079e-17}
+implicatureX | meta-llama/Llama-3.1-8B-Instruct | thinking=False : {'P(m|c,u)': 4.967326263313661e-18, "P(m|c,u,u')": 1.213666313819936e-17}
+implicatureX | meta-llama/Llama-3.2-3B-Instruct | thinking=False : {'P(m|c,u)': 1.2290291785518337e-18, "P(m|c,u,u')": 3.891925732080807e-18}
+implicatureX | meta-llama/Llama-3.3-70B-Instruct | thinking=False : {'P(m|c,u)': 1.8321733290868926e-17, "P(m|c,u,u')": 2.3344842569634084e-17}
+implicatureX_prior | Qwen/Qwen2.5-14B-Instruct | thinking=False : {'P(m)': 4.9594010360210364e-17}
+implicatureX_prior | Qwen/Qwen2.5-32B-Instruct | thinking=False : {'P(m)': 1.0639940100953336e-17}
+implicatureX_prior | Qwen/Qwen2.5-3B-Instruct | thinking=False : {'P(m)': 7.650106524581575e-17}
+implicatureX_prior | Qwen/Qwen2.5-72B-Instruct | thinking=False : {'P(m)': 1.2959194757831027e-17}
+implicatureX_prior | Qwen/Qwen2.5-7B-Instruct | thinking=False : {'P(m)': 4.42161799564638e-17}
+implicatureX_prior | Qwen/Qwen3-0.6B | thinking=False : {'P(m)': 0.0}
+implicatureX_prior | Qwen/Qwen3-0.6B | thinking=True : {'P(m)': 5.0638292583434257e-17}
+implicatureX_prior | Qwen/Qwen3-1.7B | thinking=False : {'P(m)': 1.729923909120792e-17}
+implicatureX_prior | Qwen/Qwen3-1.7B | thinking=True : {'P(m)': 9.82811953629225e-17}
+implicatureX_prior | Qwen/Qwen3-14B | thinking=False : {'P(m)': 2.3343103361731195e-17}
+implicatureX_prior | Qwen/Qwen3-14B | thinking=True : {'P(m)': 5.738501315254819e-17}
+implicatureX_prior | Qwen/Qwen3-32B | thinking=False : {'P(m)': 4.940106187553336e-17}
+implicatureX_prior | Qwen/Qwen3-32B | thinking=True : {'P(m)': 4.085561839639104e-17}
+implicatureX_prior | Qwen/Qwen3-4B | thinking=False : {'P(m)': 1.2050528900756254e-17}
+implicatureX_prior | Qwen/Qwen3-4B | thinking=True : {'P(m)': 6.847546870315806e-17}
+implicatureX_prior | Qwen/Qwen3-8B | thinking=False : {'P(m)': 3.2058695992420587e-17}
+implicatureX_prior | Qwen/Qwen3-8B | thinking=True : {'P(m)': 7.625161873122362e-17}
+implicatureX_prior | google/gemma-3-12b-it | thinking=False : {'P(m)': 3.3474545163771585e-17}
+implicatureX_prior | google/gemma-3-27b-it | thinking=False : {'P(m)': 2.5768165993557187e-17}
+implicatureX_prior | google/gemma-3-4b-it | thinking=False : {'P(m)': 2.1388847779217717e-17}
+implicatureX_prior | gpt-5.2-2025-12-11 | thinking=False : {'P(m)': 0.0}
+implicatureX_prior | gpt-5.2-2025-12-11 | thinking=True : {'P(m)': 0.0}
+implicatureX_prior | gpt-5.4-2026-03-05 | thinking=False : {'P(m)': 0.0}
+implicatureX_prior | gpt-5.4-2026-03-05 | thinking=True : {'P(m)': 0.0}
+implicatureX_prior | meta-llama/Llama-3.1-70B-Instruct | thinking=False : {'P(m)': 9.611292229243039e-18}
+implicatureX_prior | meta-llama/Llama-3.1-8B-Instruct | thinking=False : {'P(m)': 3.5846684374428487e-19}
+implicatureX_prior | meta-llama/Llama-3.2-3B-Instruct | thinking=False : {'P(m)': 4.0967639285061126e-19}
+implicatureX_prior | meta-llama/Llama-3.3-70B-Instruct | thinking=False : {'P(m)': 1.1464074194337942e-17}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ImplicatureX"
+version = "0.1.dev0"
+description = "Code repository for ImplicatureX"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+authors = [{ name = "Cesare Spinoso-Di Piano" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "click>=8.1",
+    "PyYAML>=6.0",
+    "jsonlines>=4.0",
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29",
+]
+
+[project.optional-dependencies]
+# Needed only to regenerate LLM outputs from scratch (Step 2); not required
+# to reproduce the figures/tables from the cached results already in results/.
+experiments = [
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "torch>=2.5",
+    "transformers>=4.50",
+    "vllm>=0.10",
+    "openai>=1.0",
+    "tqdm>=4.60",
+]
+dev = [
+    "ruff>=0.5.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E","F","I","UP"]

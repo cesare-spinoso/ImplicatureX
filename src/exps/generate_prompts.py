@@ -2,6 +2,7 @@ import re
 
 import pandas as pd
 from src import REPO_PATH
+from src.utils.helpers import read_dataset_csv
 
 # Common constants for all datasets
 DATASETS = [
@@ -170,7 +171,7 @@ def main() -> None:
         input_path = REPO_PATH / "data" / "datasets" / f"{dataset}.csv"
         output_path = REPO_PATH / "data" / "prompts" / f"prompts_{dataset}.csv"
         # Load dataset
-        df = pd.read_csv(input_path)
+        df = read_dataset_csv(input_path)
         # Load in the speaker
         is_prior = "prior" in dataset
         df["speaker"] = (

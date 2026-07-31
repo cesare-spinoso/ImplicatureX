@@ -1,6 +1,7 @@
 import os
 
 import jsonlines
+import pandas as pd
 import yaml
 
 # JSONLINES
@@ -48,3 +49,15 @@ def read_yaml(yaml_file_path: str) -> dict:
 def write_yaml(yaml_contents: dict, yaml_file_path: str) -> None:
     with open(yaml_file_path, "w") as f:
         yaml.dump(yaml_contents, f)
+
+
+# CSV
+
+
+def read_dataset_csv(csv_path, **kwargs) -> pd.DataFrame:
+    # Some CSVs have a leading `#`-prefixed comment line before the real
+    # header; it must be skipped otherwise it doesn't load correctly.
+    with open(csv_path) as f:
+        first_line = f.readline()
+    skiprows = 1 if first_line.startswith("#") else 0
+    return pd.read_csv(csv_path, skiprows=skiprows, **kwargs)

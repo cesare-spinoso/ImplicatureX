@@ -1,8 +1,6 @@
 # Source
 
-- `exps/`: experiment entry points (`run.py` for interpretation probabilities, `generate_prompts.py`, `generate_thinking_steps.py`) and their hydra configs (`exps/configs/`).
-- `llms/`: model wrapper(s) used to query open- and closed-source LLMs.
+- `exps/`: Experiment-related scripts entry points (`run.py` for LLM probabilities, `generate_prompts.py`, `generate_thinking_steps.py`) along with their hydra configs (`exps/configs/`). `closed_source_helpers.py` also contains helper functions for the closed source model experiments (to enable mirroring the logic of the open source models). `generate_diff_runs.py` creates a `diff` between the regenerated results and the submission-time results.
+- `llms/`: Base LLM class for open-source models.
 - `analysis/`: `generate_figures_and_tables.py` reproduces all paper figures/tables from `results/`.
-- `utils/`: shared helpers (I/O, logging decorator).
-
-<!-- TODO: point to bash_scripts/ for the actual commands used to run each experiment -->
+- `utils/`: Helper functions (JSON, YAML) and experiment logging wrapper.

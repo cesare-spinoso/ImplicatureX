@@ -12,6 +12,7 @@ from scipy import stats
 from sklearn.metrics import cohen_kappa_score
 
 from src import REPO_PATH
+from src.utils.helpers import read_dataset_csv
 
 # Submission-time folder names -> camera-ready dataset names (same mapping as
 # generate_diff_runs.py). The directory walker below accepts either naming
@@ -193,7 +194,7 @@ def get_processed_human_data(human_data_path: str) -> pd.DataFrame:
     # applied upstream (no attentionPassed/isAttentionCheck columns here), and
     # item_id/contains_cancellation are given directly rather than needing to
     # be parsed out of a combined identifier.
-    df = pd.read_csv(human_data_path)
+    df = read_dataset_csv(human_data_path)
     df = df.rename(columns={"item_id": "item"})
     # Z-score by worker id
     df["likelihood_zscored_by_workerid"] = 0.0
@@ -1561,7 +1562,7 @@ def main(results_dir: str, human_data_path: str, expert_annotation_path: str):
         output_path=tables_dir / "neutral_acc_approx.tex",
     )
 
-    expert_data = pd.read_csv(expert_annotation_path)
+    expert_data = read_dataset_csv(expert_annotation_path)
     generate_agreement_tables(
         expert_data,
         agreement_output_path=tables_dir / "agreement.tex",
